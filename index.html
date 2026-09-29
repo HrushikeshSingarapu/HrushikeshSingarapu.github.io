@@ -1,9 +1,12 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Hrushikesh Singarapu | Frontend VLSI Engineer — RTL & Verification</title>
+
+<title>Hrushikesh Singarapu | RTL Design • Verification • SoC • VLSI</title>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
 
 <style>
@@ -16,25 +19,48 @@
   --gray: #8b949e;
 }
 
-* { margin:0; padding:0; box-sizing:border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   font-family: 'Segoe UI', system-ui, sans-serif;
   background:
     linear-gradient(rgba(5,8,12,0.98), rgba(5,8,12,0.98)),
-    repeating-linear-gradient(0deg, rgba(88,166,255,0.05) 0px, rgba(88,166,255,0.05) 1px, transparent 1px, transparent 40px),
-    repeating-linear-gradient(90deg, rgba(88,166,255,0.05) 0px, rgba(88,166,255,0.05) 1px, transparent 1px, transparent 40px),
+    repeating-linear-gradient(
+      0deg,
+      rgba(88,166,255,0.05) 0px,
+      rgba(88,166,255,0.05) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(88,166,255,0.05) 0px,
+      rgba(88,166,255,0.05) 1px,
+      transparent 1px,
+      transparent 40px
+    ),
     var(--bg);
+
   color: var(--text);
   line-height: 1.6;
 }
 
-/* 🔥 FIX: Prevent navbar overlap */
+/* SECTION SCROLL OFFSET */
+
 section {
   scroll-margin-top: 100px;
 }
 
 /* NAVBAR */
+
 nav {
   position: fixed;
   top: 0;
@@ -52,9 +78,15 @@ nav a {
   margin: 0 1rem;
   text-decoration: none;
   font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+nav a:hover {
+  color: white;
 }
 
 /* HERO */
+
 header.hero {
   min-height: 100vh;
   padding-top: 120px;
@@ -86,7 +118,7 @@ header.hero {
   font-size: 1.3rem;
   color: var(--gray);
   margin: 1rem 0 2rem;
-  max-width: 650px;
+  max-width: 720px;
 }
 
 .hero-buttons {
@@ -103,9 +135,12 @@ header.hero {
   border-radius: 8px;
   font-weight: bold;
   text-decoration: none;
+  transition: background 0.2s ease;
 }
 
-.btn:hover { background: var(--accent-dark); }
+.btn:hover {
+  background: var(--accent-dark);
+}
 
 .btn-outline {
   padding: 0.9rem 2rem;
@@ -114,6 +149,7 @@ header.hero {
   border-radius: 8px;
   font-weight: bold;
   text-decoration: none;
+  transition: all 0.2s ease;
 }
 
 .btn-outline:hover {
@@ -122,6 +158,7 @@ header.hero {
 }
 
 /* CONTAINER */
+
 .container {
   max-width: 1100px;
   margin: auto;
@@ -136,11 +173,23 @@ section.card {
   border: 1px solid rgba(88,166,255,0.08);
 }
 
-h2 { color: var(--accent); margin-bottom: 1rem; }
+h2 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+/* ABOUT */
+
+.about-text {
+  color: var(--text);
+  max-width: 900px;
+}
+
+/* SKILLS */
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
 }
 
@@ -150,6 +199,13 @@ h2 { color: var(--accent); margin-bottom: 1rem; }
   background: rgba(88,166,255,0.08);
   border-radius: 10px;
 }
+
+.skill-item strong {
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+/* PROJECTS */
 
 .projects-grid {
   display: grid;
@@ -161,17 +217,58 @@ h2 { color: var(--accent); margin-bottom: 1rem; }
   background: rgba(22,27,34,0.7);
   border-radius: 10px;
   overflow: hidden;
+  border: 1px solid rgba(88,166,255,0.08);
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
-.project-card img {
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(88,166,255,0.35);
 }
 
-.project-info { padding: 1rem; }
+.project-info {
+  padding: 1.3rem;
+}
 
-#contact a { color: var(--accent); text-decoration: none; }
+.project-info h3 {
+  margin-bottom: 0.7rem;
+}
+
+.project-info p {
+  color: var(--gray);
+  margin-bottom: 0.7rem;
+}
+
+.project-info strong {
+  color: var(--text);
+}
+
+.project-links {
+  margin-top: 1rem;
+}
+
+.project-links a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.project-links a:hover {
+  text-decoration: underline;
+}
+
+/* CONTACT */
+
+#contact a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+#contact a:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
 
 footer {
   text-align: center;
@@ -179,13 +276,43 @@ footer {
   color: var(--gray);
 }
 
+/* MOBILE */
+
 @media (max-width: 768px) {
-  .hero h1 { font-size: 3rem; }
+
+  nav {
+    padding: 0.8rem 0.3rem;
+  }
+
+  nav a {
+    margin: 0 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .hero {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  section.card {
+    padding: 1.5rem;
+  }
+
 }
 </style>
 </head>
 
 <body>
+
+<!-- NAVIGATION -->
 
 <nav>
   <a href="#home">Home</a>
@@ -195,122 +322,264 @@ footer {
   <a href="#contact">Contact</a>
 </nav>
 
+
+<!-- HERO -->
+
 <header class="hero" id="home">
+
   <p class="hero-greeting">Hello, I'm</p>
-  <h1>Hrushikesh <span>Singarapu</span></h1>
+
+  <h1>
+    Hrushikesh <span>Singarapu</span>
+  </h1>
 
   <p class="hero-subtitle">
-    ECE student specializing in Frontend VLSI, focused on RTL design and functional verification using Verilog and SystemVerilog.
+    ECE undergraduate focused on RTL design, design verification,
+    SoC-based digital systems, and VLSI.
   </p>
 
   <div class="hero-buttons">
-    <a href="#projects" class="btn">View Projects</a>
-    <a href="resume.pdf" target="_blank" class="btn-outline">Resume</a>
-    <a href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/" target="_blank" class="btn-outline">LinkedIn</a>
-    <a href="https://github.com/hrushikeshsingarapu" target="_blank" class="btn-outline">GitHub</a>
+
+    <a href="#projects" class="btn">
+      View Projects
+    </a>
+
+    <a href="resume.pdf" target="_blank" class="btn-outline">
+      Resume
+    </a>
+
+    <a
+      href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/"
+      target="_blank"
+      class="btn-outline">
+      LinkedIn
+    </a>
+
+    <a
+      href="https://github.com/hrushikeshsingarapu"
+      target="_blank"
+      class="btn-outline">
+      GitHub
+    </a>
+
   </div>
+
 </header>
+
 
 <div class="container">
 
+
+<!-- ABOUT -->
+
 <section id="about" class="card">
-<h2>About Me</h2>
-<p>
-I am an Electronics and Communication Engineering student focusing on Frontend VLSI, with hands-on experience in RTL design and functional verification. I work with Verilog and SystemVerilog to develop synthesis-ready digital modules and validate them using structured testbenches and simulation tools.
 
-My interests include on-chip protocols, FPGA-based implementation, and verification methodologies that improve design reliability. I am currently open to internships and entry-level opportunities where I can contribute to digital design and verification projects while continuing to grow as a hardware engineer.
-</p>
-</section>
+  <h2>About Me</h2>
 
-<section id="skills" class="card">
-<h2>Technical Skills</h2>
+  <p class="about-text">
+    I am an Electronics and Communication Engineering student at
+    Vasavi College of Engineering, Hyderabad, with a focus on
+    RTL design, design verification, SoC architecture, and VLSI.
 
-<div class="skills-grid">
+    <br><br>
 
-  <div class="skill-item">
-    <strong>Hardware Description Languages</strong><br>
-    Verilog, SystemVerilog
-  </div>
+    I work with Verilog and SystemVerilog to design and verify digital
+hardware, with hands-on experience in RISC-V based systems,
+AXI-based interconnects, hardware IP integration, FPGA
+implementation, and simulation-based verification.
 
-  <div class="skill-item">
-    <strong>Programming Languages</strong><br>
-    C, C++
-  </div>
+    <br><br>
 
-  <div class="skill-item">
-    <strong>Simulation & Debug Tools</strong><br>
-    ModelSim, VCS, Verdi
-  </div>
+    My current work combines digital design fundamentals with
+    practical hardware projects, including a configurable NTT
+    accelerator for post-quantum cryptography and a RISC-V based
+    hardware IP integration system.
+  </p>
 
-  <div class="skill-item">
-    <strong>FPGA & Synthesis</strong><br>
-    Vivado
-  </div>
-
-  <div class="skill-item">
-    <strong>Protocols</strong><br>
-    AXI, UART
-  </div>
-
-  <div class="skill-item">
-    <strong>Environment</strong><br>
-    Linux (Basic CLI)
-  </div>
-
-  <div class="skill-item">
-    <strong>Version Control</strong><br>
-    Git, GitHub
-  </div>
-
-</div>
-</section>
+<!-- PROJECTS -->
 
 <section id="projects" class="card">
+
   <h2>Projects</h2>
+
   <div class="projects-grid">
 
-    <div class="project-card">
-      <div class="project-info">
-        <h3>NTT Hardware Accelerator for Post-Quantum Cryptography (Kyber)</h3>
-        <p>
-          Architected an RTL-based Number Theoretic Transform (NTT) accelerator for
-          lattice-based cryptography. Optimized modular multiplication and memory
-          scheduling for high-throughput polynomial operations.
-        </p>
-        <p><strong>Focus:</strong> RTL Architecture, Performance Optimization, Verification</p>
-        <p><strong>Tools:</strong> Verilog, SystemVerilog, Simulation</p>
-      </div>
-    </div>
+    <!-- HONOURS LAB -->
 
     <div class="project-card">
+
       <div class="project-info">
-        <h3>Dynamic PWM Controller (Verilog RTL)</h3>
+
+        <h3>RISC-V Hardware IP Integration System</h3>
+
         <p>
-          Designed a glitch-free, parameterized PWM module with runtime-adjustable
-          duty cycle and frequency. Implemented synchronization techniques and
-          verified functionality using structured testbenches.
+          RISC-V based hardware system built around the VeeR EL2
+          processor core, integrating configurable data compression,
+          AES, UART, DMA, and AXI-based hardware IP.
         </p>
-        <p><strong>Focus:</strong> RTL Design, Parameterization, Functional Verification</p>
-        <p><strong>Tools:</strong> Verilog, Testbench Simulation</p>
+
+        <p>
+          <strong>Core:</strong>
+          VeeR EL2 RISC-V
+        </p>
+
+        <p>
+          <strong>Focus:</strong>
+          SoC Architecture, AXI Interconnect, Hardware IP Integration
+        </p>
+
+        <p>
+          <strong>Tools:</strong>
+          SystemVerilog, RTL Simulation
+        </p>
+
+        <div class="project-links">
+          <a
+            href="https://github.com/HrushikeshSingarapu/Honours_Lab"
+            target="_blank">
+            View on GitHub →
+          </a>
+        </div>
+
       </div>
+
+    </div>
+
+
+    <!-- NTT HARDWARE ACCELERATOR -->
+
+    <div class="project-card">
+
+      <div class="project-info">
+
+        <h3>NTT Hardware Accelerator for CRYSTALS-Kyber</h3>
+
+        <p>
+          Designed and implemented an RTL-based 256-point
+          Number Theoretic Transform accelerator for
+          CRYSTALS-Kyber post-quantum cryptography.
+        </p>
+
+        <p>
+          <strong>Focus:</strong>
+          RTL Design, Modular Arithmetic, FPGA Implementation,
+          Verification
+        </p>
+
+        <p>
+          <strong>Platform:</strong>
+          Digilent Basys 3, Xilinx Artix-7
+        </p>
+
+        <p>
+          <strong>Tools:</strong>
+          SystemVerilog, Python, Icarus Verilog, Vivado
+        </p>
+
+        <div class="project-links">
+          <a
+            href="https://github.com/HrushikeshSingarapu/NTT-Hardware-Accelerator"
+            target="_blank">
+            View on GitHub →
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+
+
+    <!-- DYNAMIC PWM -->
+
+    <div class="project-card">
+
+      <div class="project-info">
+
+        <h3>Dynamic PWM Controller</h3>
+
+        <p>
+          Parameterized and glitch-free PWM controller with
+          runtime-adjustable duty cycle and frequency.
+        </p>
+
+        <p>
+          <strong>Focus:</strong>
+          RTL Design, Parameterization, Synchronization,
+          Functional Verification
+        </p>
+
+        <p>
+          <strong>Tools:</strong>
+          Verilog, RTL Simulation
+        </p>
+
+        <div class="project-links">
+          <a
+            href="https://github.com/HrushikeshSingarapu/Dynamic-PWM-Controller"
+            target="_blank">
+            View on GitHub →
+          </a>
+        </div>
+
+      </div>
+
     </div>
 
   </div>
+
 </section>
+<!-- CONTACT -->
 
 <section id="contact" class="card">
-<h2>Contact</h2>
-<p><strong>Mobile:</strong> +91-7382236450</p>
-<p><strong>Email:</strong> <a href="mailto:hrushikeshsingarapu@gmail.com">hrushikeshsingarapu@gmail.com</a></p>
-<p><strong>GitHub:</strong> <a href="https://github.com/hrushikeshsingarapu" target="_blank">GitHub</a></p>
-<p><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/" target="_blank">LinkedIn</a></p>
+
+  <h2>Contact</h2>
+
+  <p>
+    <strong>Mobile:</strong>
+    +91-73822-36450
+  </p>
+
+  <p>
+    <strong>Email:</strong>
+    <a href="mailto:hrushikeshsingarapu@gmail.com">
+      hrushikeshsingarapu@gmail.com
+    </a>
+  </p>
+
+  <p>
+    <strong>GitHub:</strong>
+    <a
+      href="https://github.com/hrushikeshsingarapu"
+      target="_blank">
+      GitHub
+    </a>
+  </p>
+
+  <p>
+    <strong>LinkedIn:</strong>
+    <a
+      href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/"
+      target="_blank">
+      LinkedIn
+    </a>
+  </p>
+
 </section>
+
 
 </div>
 
+
+<!-- FOOTER -->
+
 <footer>
-<p>© <span id="year"></span> Hrushikesh Singarapu</p>
+
+  <p>
+    © <span id="year"></span> Hrushikesh Singarapu
+  </p>
+
 </footer>
+
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
@@ -318,3 +587,4 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 </body>
 </html>
+```

@@ -1,590 +1,581 @@
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hrushikesh Singarapu — ECE undergraduate focused on RTL design, design verification, SystemVerilog, UVM and RISC-V SoC design.">
+  <meta name="theme-color" content="#080d18">
+  <title>Hrushikesh Singarapu | RTL Design & Design Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #101827;
+      --surface-2: #141f31;
+      --text: #edf3fc;
+      --muted: #a0aec2;
+      --subtle: #718198;
+      --accent: #65b5ff;
+      --accent-2: #8be0cf;
+      --line: rgba(160, 190, 225, .15);
+      --max: 1120px;
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 12% 5%, rgba(44, 111, 185, .17), transparent 34rem),
+        radial-gradient(ellipse at 90% 32%, rgba(41, 147, 137, .08), transparent 30rem),
+        var(--bg);
+      font-family: "Manrope", system-ui, sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin-inline: auto; }
+    .mono, .eyebrow, .tag, .project-kicker, .metric-label { font-family: "DM Mono", monospace; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(8, 13, 24, .82); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { text-decoration: none; font-weight: 800; letter-spacing: -.04em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 25px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: .88rem; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .menu-toggle { display: none; border: 1px solid var(--line); background: var(--surface); color: var(--text); padding: 8px 12px; border-radius: 9px; font: inherit; }
+    .hero { min-height: 650px; display: grid; align-items: center; padding: 100px 0 92px; }
+    .hero-inner { max-width: 900px; }
+    .eyebrow { color: var(--accent-2); text-transform: uppercase; letter-spacing: .16em; font-size: .76rem; font-weight: 500; }
+    h1 { margin-top: 20px; font-size: clamp(3rem, 8vw, 6.5rem); line-height: 1.02; letter-spacing: -.075em; font-weight: 800; }
+    h1 span { color: var(--accent); }
+    .hero-role { margin-top: 24px; color: #d5e2f3; font-size: clamp(1.1rem, 2.2vw, 1.45rem); font-weight: 700; }
+    .hero-copy { max-width: 720px; margin-top: 13px; color: var(--muted); font-size: 1.02rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px 18px; border-radius: 10px; text-decoration: none; font-size: .9rem;
+      font-weight: 800; border: 1px solid transparent; transition: transform .2s, background .2s, border-color .2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { color: #07111e; background: var(--accent); }
+    .btn-primary:hover { background: #8bcaff; }
+    .btn-secondary { border-color: var(--line); color: var(--text); background: rgba(16, 24, 39, .65); }
+    .btn-secondary:hover { border-color: var(--accent); }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; margin-top: 35px; color: var(--subtle); font-size: .84rem; }
+    .hero-meta span::before { content: "•"; color: var(--accent-2); margin-right: 9px; }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .section-title { font-size: clamp(1.8rem, 4vw, 2.55rem); letter-spacing: -.055em; line-height: 1.15; }
+    .section-note { max-width: 450px; color: var(--muted); font-size: .92rem; }
+    .about-grid { display: grid; grid-template-columns: 1.4fr .8fr; gap: 22px; }
+    .panel { background: linear-gradient(145deg, rgba(20,31,49,.92), rgba(13,21,35,.92)); border: 1px solid var(--line); border-radius: var(--radius); padding: 27px; }
+    .about-copy { color: #c0ccdc; font-size: .98rem; }
+    .about-copy p + p { margin-top: 15px; }
+    .education-title { font-weight: 800; font-size: 1.08rem; }
+    .education-sub { color: var(--muted); margin-top: 4px; font-size: .9rem; }
+    .education-meta { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .pill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: #c8d7e9; font-size: .76rem; }
+    .coursework { margin-top: 18px; color: var(--muted); font-size: .85rem; }
+    .coursework strong { color: var(--text); }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .skill-card h3 { font-size: 1rem; margin-bottom: 13px; }
+    .skill-card p { color: var(--muted); font-size: .88rem; line-height: 1.9; }
+    .projects { display: grid; gap: 18px; }
+    .project {
+      display: grid; grid-template-columns: 1fr; gap: 18px;
+      padding: 27px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(18,29,46,.96), rgba(12,19,32,.96));
+      transition: border-color .2s, transform .2s;
+    }
+    .project:hover { border-color: rgba(101,181,255,.42); transform: translateY(-2px); }
+    .project-top { display: flex; justify-content: space-between; align-items: start; gap: 20px; }
+    .project-kicker { color: var(--accent-2); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; }
+    .project h3 { font-size: 1.25rem; line-height: 1.35; margin-top: 6px; letter-spacing: -.025em; }
+    .project-type { flex: 0 0 auto; color: var(--subtle); font-size: .75rem; border: 1px solid var(--line); padding: 5px 9px; border-radius: 999px; }
+    .project p { color: #b5c2d3; font-size: .91rem; }
+    .project ul { margin: 13px 0 0 19px; color: #b5c2d3; font-size: .9rem; }
+    .project li { padding-left: 4px; margin: 6px 0; }
+    .project strong { color: var(--text); }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+    .tag { color: #b8d8f5; background: rgba(101,181,255,.08); border: 1px solid rgba(101,181,255,.15); border-radius: 6px; padding: 4px 8px; font-size: .7rem; }
+    .project-link { display: inline-block; margin-top: 17px; color: var(--accent); text-decoration: none; font-size: .87rem; font-weight: 800; }
+    .project-link:hover { text-decoration: underline; }
+    .small-projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 15px; margin-top: 18px; }
+    .small-project h3 { font-size: 1rem; margin-bottom: 8px; }
+    .small-project p { color: var(--muted); font-size: .86rem; }
+    .cert-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .cert { padding: 18px 20px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface); }
+    .cert strong { display: block; font-size: .94rem; }
+    .cert span { color: var(--muted); font-size: .82rem; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 25px; }
+    .contact-panel p { color: var(--muted); margin-top: 8px; max-width: 600px; font-size: .92rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
+    .contact-links a { color: var(--accent); text-decoration: none; font-weight: 800; font-size: .87rem; }
+    .contact-links a:hover { text-decoration: underline; }
+    footer { padding: 27px 0 35px; color: var(--subtle); font-size: .8rem; text-align: center; }
+    @media (max-width: 800px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .section-head { display: block; }
+      .section-note { margin-top: 12px; }
+      .contact-panel { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      .nav { min-height: 64px; }
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none; position: absolute; top: 64px; left: 0; right: 0;
+        padding: 16px 22px 20px; background: #0b1220; border-bottom: 1px solid var(--line);
+        flex-direction: column; align-items: start; gap: 14px;
+      }
+      .nav-links.open { display: flex; }
+      .hero { min-height: 590px; padding: 80px 0 65px; }
+      h1 { font-size: clamp(2.75rem, 14vw, 4.6rem); }
+      section { padding: 60px 0; }
+      .skills-grid, .small-projects, .cert-grid { grid-template-columns: 1fr; }
+      .panel, .project { padding: 21px; }
+      .project-top { display: block; }
+      .project-type { display: inline-block; margin-top: 12px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  
+/* Motion and visual refinement — original content and structure retained. */
+:root { --bg:#080c14; --surface:#101722; --surface-2:#131e2c; --text:#f0f3f9; --muted:#aab6c9; --subtle:#8a9ab0; --accent:#8abfff; --accent-2:#a4ded2; --line:rgba(164,187,220,.13); --radius:20px; --max:1120px; }
+html { overflow-x:clip; }
+body { background:var(--bg); isolation:isolate; overflow-x:clip; }
+main, footer { position:relative; z-index:1; }
+.motion-bg { position:fixed; inset:0; z-index:-1; pointer-events:none; overflow:hidden; background:radial-gradient(ellipse at 12% 0%,#121e32 0%,transparent 58%); }
+.ambient { position:absolute; width:min(75vw,1000px); height:min(75vw,1000px); border-radius:50%; opacity:.52; will-change:transform; }
+.ambient.one { top:-40%; right:-24%; background:radial-gradient(circle,rgba(55,105,191,.26),transparent 66%); animation:drift-one 19s ease-in-out infinite alternate; }
+.ambient.two { bottom:-48%; left:-25%; background:radial-gradient(circle,rgba(38,131,124,.17),transparent 68%); animation:drift-two 24s ease-in-out infinite alternate; }
+.bg-grid { position:absolute; inset:0; opacity:.24; background-image:linear-gradient(rgba(151,181,220,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(151,181,220,.06) 1px,transparent 1px); background-size:64px 64px; mask-image:radial-gradient(ellipse at 72% 22%,black,transparent 76%); transform:translateY(var(--grid-shift,0px)); }
+@keyframes drift-one { to { transform:translate(-14%,14%) scale(1.14); } }
+@keyframes drift-two { to { transform:translate(16%,-12%) scale(1.1); } }
+.topbar { background:rgba(8,12,20,.78); }
+.nav { min-height:76px; }
+.brand { font-size:1.22rem; }
+.nav-links a { position:relative; transition:color .25s; }
+.nav-links a::after { content:""; position:absolute; bottom:-9px; left:0; right:0; height:1px; background:var(--accent); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+.nav-links a:hover::after,.nav-links a[aria-current="location"]::after { transform:scaleX(1); }
+.nav-links a[aria-current="location"] { color:var(--text); }
+.reading-progress { position:absolute; bottom:-1px; left:0; width:100%; height:1px; background:linear-gradient(90deg,#8abfff,#a4ded2); transform:scaleX(0); transform-origin:left; }
+.hero { min-height: min(760px, calc(100svh - 76px)); position:relative; padding:100px 0 108px; }
+.hero-inner { position:relative; z-index:2; max-width:830px; }
+h1 { font-size:clamp(3.6rem,7.7vw,6.5rem); line-height:1.01; letter-spacing:-.078em; }
+h1 span { color:#9cc9ff; }
+.hero-role { margin-top:28px; font-size:clamp(1.02rem,2vw,1.35rem); }
+.hero-copy { max-width:610px; font-size:1.03rem; }
+.hero-meta { margin-top:32px; }
+.hero-actions { gap:10px; }
+.btn { border-radius:9px; transition:transform .25s,background .25s,border-color .25s,box-shadow .25s; }
+.btn-primary { background:#a0caff; color:#091525; }
+.btn-primary:hover { background:#c0dcff; box-shadow:0 8px 30px #6caaff22; }
+.btn-secondary { background:rgba(13,21,33,.6); }
+.hero-art { width:44%; position:absolute; right:-3%; top:50%; transform:translateY(-50%); pointer-events:none; z-index:0; opacity:.85; }
+.hero-art svg { width:100%; height:auto; overflow:visible; display:block; }
+.hero-art .die-group { transform:translateY(var(--art-shift,0px)); }
+.hero-art .die { animation:float-die 7s ease-in-out infinite alternate; transform-origin:center; transform-box:fill-box; }
+.hero-art .die:nth-child(2) { animation-delay:-2.2s; }
+.hero-art .die:nth-child(3) { animation-delay:-4.4s; }
+.hero-art .signal { stroke-dasharray:10 170; animation:signal-flow 7s linear infinite; }
+@keyframes float-die { from { transform:translateY(-5px); } to { transform:translateY(8px); } }
+@keyframes signal-flow { to { stroke-dashoffset:-360; } }
+.hero-bottom { position:absolute; bottom:27px; left:0; right:0; display:flex; justify-content:space-between; align-items:center; color:var(--subtle); font-size:.72rem; letter-spacing:.08em; font-family:"DM Mono",monospace; }
+.scroll-cue { color:var(--muted); display:flex; align-items:center; gap:9px; text-decoration:none; }
+.scroll-cue span { display:inline-block; animation:cue 2s ease-in-out infinite; }
+@keyframes cue { 50% { transform:translateY(4px); } }
+section { padding:96px 0; border-top:1px solid var(--line); }
+.section-head { margin-bottom:36px; }
+.section-title { font-size:clamp(2rem,4.5vw,3rem); font-weight:800; margin-top:7px; }
+.section-note { line-height:1.65; }
+.panel,.project,.cert { background:linear-gradient(130deg,rgba(19,28,42,.86),rgba(13,20,31,.8)); border-color:var(--line); box-shadow:0 12px 36px #0000000c; }
+.panel,.cert { transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,background .3s; }
+.panel:hover,.cert:hover { transform:translateY(-3px); border-color:#8abfff38; }
+.project { position:relative; overflow:hidden; padding:32px; gap:14px; transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s; }
+.project::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(ellipse at 95% 0%,#8abfff0e,transparent 55%); transition:opacity .4s; }
+.project:hover::before { opacity:1; }
+.project h3 { font-size:clamp(1.2rem,2.6vw,1.55rem); }
+.project ul { margin-top:0; }
+.project-link { margin-top:5px; justify-self:start; }
+.tags { margin-top:4px; }
+.skill-card p { line-height:1.85; }
+.cert-grid { gap:16px; }
+footer { border-top:1px solid var(--line); }
+/* Content is visible by default, even with JavaScript disabled. */
+.reveal { --reveal-y:24px; --reveal-x:0px; }
+.reveal.from-left { --reveal-x:-22px; --reveal-y:18px; }
+.reveal.from-right { --reveal-x:22px; --reveal-y:18px; }
+.motion-ready .reveal:not(.in-view) { opacity:0; transform:translate3d(var(--reveal-x),var(--reveal-y),0); }
+.motion-ready .reveal.in-view { animation:reveal-in .85s cubic-bezier(.22,1,.36,1) backwards; animation-delay:var(--delay,0ms); }
+@keyframes reveal-in { from { opacity:0; transform:translate3d(var(--reveal-x),var(--reveal-y),0); } to { opacity:1; transform:translate3d(0,0,0); } }
+.motion-ready .hero-inner > * { animation:hero-in .9s cubic-bezier(.22,1,.36,1) both; animation-delay:calc(var(--i,0) * 95ms + 60ms); }
+@keyframes hero-in { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:900px) { .hero-art { right:0; width:55%; opacity:.38; } .hero-inner { max-width:100%; } .hero-copy { max-width:580px; } }
+@media(max-width:620px) { .hero { min-height:680px; min-height:max(620px,calc(100svh - 64px)); padding:75px 0 85px; } .hero-art { width:82%; right:0; top:33%; opacity:.17; } .nav { min-height:64px; } h1 { font-size:clamp(2.9rem,12vw,4.6rem); } .hero-role { max-width:330px; } .hero-copy { font-size:.96rem; } .hero-actions { gap:8px; } .btn { padding:10px 13px; font-size:.81rem; } .hero-meta { gap:8px 14px; font-size:.78rem; } .hero-bottom { bottom:23px; } .hero-bottom > :last-child { display:none; } section { padding:68px 0; } .project,.panel { padding:22px; } .section-head { margin-bottom:25px; } .reveal.from-left,.reveal.from-right { --reveal-x:0px; } .ambient { width:110vw; height:110vw; } }
+@media(prefers-reduced-motion:reduce) { .motion-ready .reveal:not(.in-view),.motion-ready .reveal.in-view,.motion-ready .hero-inner > * { opacity:1; transform:none; animation:none!important; } .ambient,.hero-art .die,.hero-art .signal,.scroll-cue span { animation:none!important; } .hero-art .die-group,.bg-grid { transform:none!important; } }
 
-<title>Hrushikesh Singarapu | RTL Design • Verification • SoC • VLSI</title>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
-
-<style>
-:root {
-  --bg: #0d1117;
-  --card: #161b22;
-  --text: #e6edf3;
-  --accent: #58a6ff;
-  --accent-dark: #388bfd;
-  --gray: #8b949e;
+  
+/* V1 finishing touches: keep the original layout and artwork. */
+.motion-bg .soft-light {
+  position:absolute; inset:0; pointer-events:none;
+  background:radial-gradient(360px circle at var(--pointer-x,78%) var(--pointer-y,24%), rgba(100,155,241,.095),transparent 76%);
 }
+.motion-bg .contours { position:absolute; width:110%; height:110%; right:-13%; top:-12%; opacity:.22; transform:translate3d(0,var(--contour-shift,0px),0); }
+.contours .contour-drift { transform-origin:70% 25%; animation:contour-drift 24s ease-in-out infinite alternate; }
+@keyframes contour-drift { from { transform:translate(-12px,4px) rotate(-3deg); } to { transform:translate(18px,-8px) rotate(3deg); } }
+.hero-art .art-glow { opacity:.42; animation:art-breathe 9s ease-in-out infinite alternate; }
+@keyframes art-breathe { to { opacity:.8; } }
+@media(max-width:620px) { .motion-bg .contours { opacity:.11; width:150%; right:-46%; } .motion-bg .soft-light { display:none; } }
+@media(prefers-reduced-motion:reduce) { .contours,.contour-drift,.hero-art .art-glow { animation:none!important; transform:none!important; } .motion-bg .soft-light { display:none; } }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Segoe UI', system-ui, sans-serif;
-  background:
-    linear-gradient(rgba(5,8,12,0.98), rgba(5,8,12,0.98)),
-    repeating-linear-gradient(
-      0deg,
-      rgba(88,166,255,0.05) 0px,
-      rgba(88,166,255,0.05) 1px,
-      transparent 1px,
-      transparent 40px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      rgba(88,166,255,0.05) 0px,
-      rgba(88,166,255,0.05) 1px,
-      transparent 1px,
-      transparent 40px
-    ),
-    var(--bg);
-
-  color: var(--text);
-  line-height: 1.6;
-}
-
-/* SECTION SCROLL OFFSET */
-
-section {
-  scroll-margin-top: 100px;
-}
-
-/* NAVBAR */
-
-nav {
-  position: fixed;
-  top: 0;
-  width: 100%;
-  background: rgba(13,17,23,0.8);
-  backdrop-filter: blur(10px);
-  padding: 1rem;
-  text-align: center;
-  z-index: 1000;
-  border-bottom: 1px solid rgba(88,166,255,0.15);
-}
-
-nav a {
-  color: var(--accent);
-  margin: 0 1rem;
-  text-decoration: none;
-  font-weight: 600;
-  transition: color 0.2s ease;
-}
-
-nav a:hover {
-  color: white;
-}
-
-/* HERO */
-
-header.hero {
-  min-height: 100vh;
-  padding-top: 120px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
-.hero-greeting {
-  color: var(--accent);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: 0.9rem;
-}
-
-.hero h1 {
-  font-size: clamp(3.5rem, 9vw, 6.2rem);
-  font-weight: 800;
-  line-height: 1.05;
-}
-
-.hero h1 span {
-  color: var(--accent);
-}
-
-.hero-subtitle {
-  font-size: 1.3rem;
-  color: var(--gray);
-  margin: 1rem 0 2rem;
-  max-width: 720px;
-}
-
-.hero-buttons {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
-  justify-content: center;
-}
-
-.btn {
-  padding: 0.9rem 2rem;
-  background: var(--accent);
-  color: white;
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-  transition: background 0.2s ease;
-}
-
-.btn:hover {
-  background: var(--accent-dark);
-}
-
-.btn-outline {
-  padding: 0.9rem 2rem;
-  border: 2px solid var(--accent);
-  color: var(--accent);
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-  transition: all 0.2s ease;
-}
-
-.btn-outline:hover {
-  background: var(--accent);
-  color: white;
-}
-
-/* CONTAINER */
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 3rem 1.2rem;
-}
-
-section.card {
-  background: var(--card);
-  padding: 2rem;
-  margin: 1.5rem 0;
-  border-radius: 12px;
-  border: 1px solid rgba(88,166,255,0.08);
-}
-
-h2 {
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-/* ABOUT */
-
-.about-text {
-  color: var(--text);
-  max-width: 900px;
-}
-
-/* SKILLS */
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 1rem;
-}
-
-.skill-item {
-  text-align: center;
-  padding: 1rem;
-  background: rgba(88,166,255,0.08);
-  border-radius: 10px;
-}
-
-.skill-item strong {
-  display: block;
-  margin-bottom: 0.3rem;
-}
-
-/* PROJECTS */
-
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 1.5rem;
-}
-
-.project-card {
-  background: rgba(22,27,34,0.7);
-  border-radius: 10px;
-  overflow: hidden;
-  border: 1px solid rgba(88,166,255,0.08);
-  transition: transform 0.2s ease, border-color 0.2s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(88,166,255,0.35);
-}
-
-.project-info {
-  padding: 1.3rem;
-}
-
-.project-info h3 {
-  margin-bottom: 0.7rem;
-}
-
-.project-info p {
-  color: var(--gray);
-  margin-bottom: 0.7rem;
-}
-
-.project-info strong {
-  color: var(--text);
-}
-
-.project-links {
-  margin-top: 1rem;
-}
-
-.project-links a {
-  color: var(--accent);
-  text-decoration: none;
-  font-weight: 600;
-}
-
-.project-links a:hover {
-  text-decoration: underline;
-}
-
-/* CONTACT */
-
-#contact a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-#contact a:hover {
-  text-decoration: underline;
-}
-
-/* FOOTER */
-
-footer {
-  text-align: center;
-  padding: 2rem;
-  color: var(--gray);
-}
-
-/* MOBILE */
-
-@media (max-width: 768px) {
-
-  nav {
-    padding: 0.8rem 0.3rem;
-  }
-
-  nav a {
-    margin: 0 0.45rem;
-    font-size: 0.9rem;
-  }
-
-  .hero {
-    padding-left: 1rem;
-    padding-right: 1rem;
-  }
-
-  .hero h1 {
-    font-size: 3rem;
-  }
-
-  .hero-subtitle {
-    font-size: 1.1rem;
-  }
-
-  section.card {
-    padding: 1.5rem;
-  }
-
-}
-</style>
+  </style>
 </head>
-
 <body>
+  <div class="motion-bg" aria-hidden="true"><div class="ambient one"></div><div class="ambient two"></div><div class="bg-grid"></div><svg class="contours" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true"><defs><linearGradient id="ambientLine" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7fa8de" stop-opacity=".06"/><stop offset=".5" stop-color="#7fa8de" stop-opacity=".48"/><stop offset="1" stop-color="#80beb5" stop-opacity=".03"/></linearGradient></defs><g class="contour-drift" stroke="url(#ambientLine)" stroke-width="1"><path d="M620 -70 C 405 180,1120 260,900 560 S 620 820,1120 1150"/><path d="M642 -70 C 435 180,1138 260,926 560 S 649 820,1138 1150"/><path d="M664 -70 C 465 180,1156 260,952 560 S 678 820,1156 1150"/><path d="M686 -70 C 495 180,1174 260,978 560 S 707 820,1174 1150"/><path d="M708 -70 C 525 180,1192 260,1004 560 S 736 820,1192 1150"/><path d="M730 -70 C 555 180,1210 260,1030 560 S 765 820,1210 1150"/><path d="M752 -70 C 585 180,1228 260,1056 560 S 794 820,1228 1150"/><path d="M774 -70 C 615 180,1246 260,1082 560 S 823 820,1246 1150"/><path d="M796 -70 C 645 180,1264 260,1108 560 S 852 820,1264 1150"/></g></svg><div class="soft-light"></div></div>
+  <div class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">HS<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
 
-<!-- NAVIGATION -->
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#skills">Skills</a>
-  <a href="#projects">Projects</a>
-  <a href="#contact">Contact</a>
-</nav>
-
-
-<!-- HERO -->
-
-<header class="hero" id="home">
-
-  <p class="hero-greeting">Hello, I'm</p>
-
-  <h1>
-    Hrushikesh <span>Singarapu</span>
-  </h1>
-
-  <p class="hero-subtitle">
-    ECE undergraduate focused on RTL design, design verification,
-    SoC-based digital systems, and VLSI.
-  </p>
-
-  <div class="hero-buttons">
-
-    <a href="#projects" class="btn">
-      View Projects
-    </a>
-
-    <a href="resume.pdf" target="_blank" class="btn-outline">
-      Resume
-    </a>
-
-    <a
-      href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/"
-      target="_blank"
-      class="btn-outline">
-      LinkedIn
-    </a>
-
-    <a
-      href="https://github.com/hrushikeshsingarapu"
-      target="_blank"
-      class="btn-outline">
-      GitHub
-    </a>
-
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="reading-progress" aria-hidden="true"></div>
   </div>
 
-</header>
+  <main>
+    <header class="hero wrap" id="home">
 
-
-<div class="container">
-
-
-<!-- ABOUT -->
-
-<section id="about" class="card">
-
-  <h2>About Me</h2>
-
-  <p class="about-text">
-    I am an Electronics and Communication Engineering student at
-    Vasavi College of Engineering, Hyderabad, with a focus on
-    RTL design, design verification, SoC architecture, and VLSI.
-
-    <br><br>
-
-    I work with Verilog and SystemVerilog to design and verify digital
-hardware, with hands-on experience in RISC-V based systems,
-AXI-based interconnects, hardware IP integration, FPGA
-implementation, and simulation-based verification.
-
-    <br><br>
-
-    My current work combines digital design fundamentals with
-    practical hardware projects, including a configurable NTT
-    accelerator for post-quantum cryptography and a RISC-V based
-    hardware IP integration system.
-  </p>
-
-<!-- PROJECTS -->
-
-<section id="projects" class="card">
-
-  <h2>Projects</h2>
-
-  <div class="projects-grid">
-
-    <!-- HONOURS LAB -->
-
-    <div class="project-card">
-
-      <div class="project-info">
-
-        <h3>RISC-V Hardware IP Integration System</h3>
-
-        <p>
-          RISC-V based hardware system built around the VeeR EL2
-          processor core, integrating configurable data compression,
-          AES, UART, DMA, and AXI-based hardware IP.
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 500 480" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="dieFill" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#263e60" stop-opacity=".65"/><stop offset="1" stop-color="#101c2e" stop-opacity=".45"/></linearGradient>
+            <linearGradient id="dieEdge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a7cdff" stop-opacity=".8"/><stop offset="1" stop-color="#5d82b8" stop-opacity=".25"/></linearGradient>
+            <radialGradient id="halo"><stop stop-color="#6c9bff" stop-opacity=".12"/><stop offset="1" stop-color="#6c9bff" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse class="art-glow" cx="260" cy="242" rx="240" ry="225" fill="url(#halo)"/>
+          <g class="die-group">
+            <g class="die">
+              <path d="M72 310 253 210 434 310 253 410Z" stroke="#668ebd" stroke-opacity=".21" fill="#101a2b" fill-opacity=".35"/>
+              <path d="M72 310v16l181 100 181-100v-16M253 410v16" stroke="#668ebd" stroke-opacity=".24"/>
+              <path d="M115 310 253 234 391 310 253 386Z" stroke="#668ebd" stroke-opacity=".15"/>
+            </g>
+            <g class="die">
+              <path d="M93 241 253 153 413 241 253 329Z" fill="url(#dieFill)" stroke="url(#dieEdge)" stroke-opacity=".6"/>
+              <path d="M93 241v16l160 88 160-88v-16M253 329v16" stroke="#668ebd" stroke-opacity=".35"/>
+              <path d="M136 241 253 177 370 241 253 305Z M180 241l73-40 73 40-73 40Z" stroke="#8bb8f7" stroke-opacity=".27"/>
+            </g>
+            <g class="die">
+              <path d="M113 165 253 88 393 165 253 242Z" fill="url(#dieFill)" stroke="url(#dieEdge)" stroke-width="1.2"/>
+              <path d="M113 165v18l140 77 140-77v-18M253 242v18" stroke="#7da8e6" stroke-opacity=".5"/>
+              <path d="M148 165 253 107 358 165 253 223Z" stroke="#89b4ed" stroke-opacity=".48"/>
+              <path d="M187 165 253 129 319 165 253 201Z" fill="#162b44" stroke="#b0d2ff" stroke-opacity=".8"/>
+              <path d="M214 165 253 143 292 165 253 187Z" fill="#94c4ff" fill-opacity=".16" stroke="#a4d9e7" stroke-opacity=".7"/>
+              <g stroke="#95c0f5" stroke-opacity=".35">
+                <path d="M165 155l-30-17-40 22M177 149l-30-17-40 22M189 142l-30-17-40 22M341 155l30-17 40 22M329 149l30-17 40 22M317 142l30-17 40 22M165 175l-30 17-40-22M177 182l-30 17-40-22M341 175l30 17 40-22M329 182l30 17 40-22"/>
+                <path d="M165 155l-30-17-40 22M341 175l30 17 40-22" class="signal" stroke="#b9e5ff" stroke-width="2" stroke-opacity=".9"/>
+              </g>
+            </g>
+          </g>
+          <g fill="#9ac9ff" opacity=".45"><circle cx="72" cy="310" r="2"/><circle cx="434" cy="310" r="2"/><circle cx="253" cy="426" r="2"/><circle cx="95" cy="160" r="2"/><circle cx="411" cy="160" r="2"/></g>
+        </svg>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">Electronics & Communication Engineering · Hyderabad, India</p>
+        <h1>Hrushikesh<br><span>Singarapu.</span></h1>
+        <p class="hero-role">RTL Design · Design Verification · SoC Design</p>
+        <p class="hero-copy">
+          I build and verify digital hardware — from RTL blocks and UVM testbenches
+          to FPGA accelerators and RISC-V-based SoC integration. Interested in
+          working close to the hardware, from functional behavior to silicon-level design.
         </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-secondary" href="resume.pdf" target="_blank" rel="noopener noreferrer">View resume ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/HrushikeshSingarapu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="hero-bottom"><a class="scroll-cue" href="#about">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a><span>DESIGN · VERIFY · BUILD</span></div>
+    </header>
 
-        <p>
-          <strong>Core:</strong>
-          VeeR EL2 RISC-V
-        </p>
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">01 / Background</p><h2 class="section-title">About me</h2></div>
+          <p class="section-note">A hardware-focused engineer who learns by designing, integrating, debugging and verifying complete systems.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel about-copy">
+            <p>
+              I am an Electronics and Communication Engineering undergraduate at
+              <strong>Vasavi College of Engineering, Hyderabad</strong>.
+              My interests lie in chip design and verification, especially RTL development,
+              SystemVerilog, UVM and digital system architecture.
+            </p>
+            <p>
+              I enjoy working across the hardware development flow: translating specifications
+              into RTL, integrating IPs and bus interfaces, building verification environments,
+              debugging functional issues, and validating designs through simulation and FPGA implementation.
+            </p>
+            <p>
+              My projects include a RISC-V SoC integration platform, an SRAM MBIST implementation,
+              and an FPGA-based NTT accelerator for CRYSTALS-Kyber. I am looking to grow in
+              front-end VLSI, RTL design and design verification.
+            </p>
+          </article>
+          <aside class="panel">
+            <p class="eyebrow">Education</p>
+            <h3 class="education-title" style="margin-top:12px">Vasavi College of Engineering</h3>
+            <p class="education-sub">B.E. · Electronics and Communication Engineering</p>
+            <p class="coursework"><strong>Relevant coursework</strong><br>
+              FPGA-Based System Design · SoC Verification Methodologies · Design Verification ·
+              AXI Protocol & Interconnect Architecture · SystemVerilog & UVM
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
 
-        <p>
-          <strong>Focus:</strong>
-          SoC Architecture, AXI Interconnect, Hardware IP Integration
-        </p>
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">02 / Technical toolkit</p><h2 class="section-title">Skills</h2></div>
+          <p class="section-note">Grouped by how I use the tools and technologies in digital design and verification projects.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="panel skill-card">
+            <h3>HDL & Verification</h3>
+            <p>Verilog · SystemVerilog · UVM 1.2 · RTL Design · Testbench Development · Functional Verification</p>
+          </article>
+          <article class="panel skill-card">
+            <h3>Protocols & Architecture</h3>
+            <p>AXI4 · AXI Interconnect · RISC-V (RV32IMC) · VeeR EL2 · UART · DMA · SoC Integration</p>
+          </article>
+          <article class="panel skill-card">
+            <h3>EDA & FPGA Tools</h3>
+            <p>Xilinx Vivado · ModelSim · Synopsys VCS · Verdi · SEMulator3D · Basys 3 · ZedBoard</p>
+          </article>
+          <article class="panel skill-card">
+            <h3>Programming</h3>
+            <p>Python · C · C++ · MATLAB · SQL</p>
+          </article>
+          <article class="panel skill-card">
+            <h3>Design & Verification Concepts</h3>
+            <p>RTL Simulation · UVM Environments · Scoreboarding · Fault Injection · Golden-Model Comparison</p>
+          </article>
+          <article class="panel skill-card">
+            <h3>Development</h3>
+            <p>Linux CLI · Git · GitHub · Debugging · Hardware-Software Integration</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        <p>
-          <strong>Tools:</strong>
-          SystemVerilog, RTL Simulation
-        </p>
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div><p class="eyebrow">03 / Selected work</p><h2 class="section-title">Projects</h2></div>
+          <p class="section-note">Selected academic and personal projects, with emphasis on implementation, verification and measured results.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-top">
+              <div><p class="project-kicker">SoC Design · Verification</p><h3>RISC-V SoC Integration and Verification</h3></div>
+              <span class="project-type">Individual project</span>
+            </div>
+            <p>Integrated a RISC-V-based SoC around the open-source VeeR EL2 (RV32IMC) processor, connecting memory-mapped peripherals and custom hardware IP through an AXI-based subsystem.</p>
+            <ul>
+              <li><strong>RTL design:</strong> Integrated a 4×8 AXI4 crossbar and UART; designed a 64-to-32-bit AXI bridge, DMA controller, RLE engine, CRC-32 engine, Timer and GPIO.</li>
+              <li><strong>Verification:</strong> Achieved <strong>1,059/1,059 testbench checks</strong> across 13 benches; developed UVM 1.2 environments for RLE and DMA, plus a 4-agent SoC-level UVM environment.</li>
+              <li><strong>Debugging:</strong> Fixed a DMA word-count truncation that caused a 256-byte transfer to wrap to zero, and corrected read-ID handling in the AXI bridge.</li>
+              <li><strong>Firmware validation:</strong> Exercised DMA, RLE and CRC flows and checked four CRC-32 golden patterns.</li>
+            </ul>
+            <div class="tags"><span class="tag">SystemVerilog</span><span class="tag">UVM 1.2</span><span class="tag">AXI4</span><span class="tag">RISC-V</span><span class="tag">RTL Simulation</span></div>
+            <a class="project-link" href="https://github.com/HrushikeshSingarapu/RISC-V-Compression-SoC" target="_blank" rel="noopener noreferrer">View project repository ↗</a>
+          </article>
 
-        <div class="project-links">
-          <a
-            href="https://github.com/HrushikeshSingarapu/Honours_Lab"
-            target="_blank">
-            View on GitHub →
-          </a>
+          <article class="project">
+            <div class="project-top">
+              <div><p class="project-kicker">Memory Testing · RTL-BIST</p><h3>SRAM MBIST IP Core with March mSR+ Algorithm</h3></div>
+              <span class="project-type">Team of 3</span>
+            </div>
+            <p>Re-implemented an IEEE TVLSI 2025 RTL-BIST architecture with selectable March algorithms, fault-injection-based evaluation and an independent Python reference model.</p>
+            <ul>
+              <li>Implemented an eight-block architecture with runtime selection of <strong>March mSR+ (22N)</strong> or <strong>March mSR (13N)</strong>.</li>
+              <li>Built a 256×32 fault-injection SRAM model covering 11 fault types and a Python golden model that matched every failing read.</li>
+              <li>For the project's defined 36-fault set, detected 36/36 faults with mSR+ (100%) and 31/36 with mSR (86.1%). For the expanded 66-fault set, results were 47/66 (71.2%) and 35/66 (53.0%), respectively.</li>
+              <li>Validated on a ZedBoard with simulation-matching results; resource estimate was approximately 85 LUTs and 50 FFs. Estimated 45 nm ASIC area for mSR+ was 1.9% larger than mSR.</li>
+            </ul>
+            <div class="tags"><span class="tag">Verilog</span><span class="tag">Python</span><span class="tag">MBIST</span><span class="tag">March Algorithms</span><span class="tag">FPGA</span></div>
+            <a class="project-link" href="https://github.com/HrushikeshSingarapu/SRAM-MBIST-mSR-Plus" target="_blank" rel="noopener noreferrer">View project repository ↗</a>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <div><p class="project-kicker">Cryptographic Hardware · FPGA</p><h3>NTT Hardware Accelerator for CRYSTALS-Kyber</h3></div>
+              <span class="project-type">FPGA implementation</span>
+            </div>
+            <p>Designed a 256-point Number Theoretic Transform accelerator for CRYSTALS-Kyber using an FSM-controlled, single-butterfly datapath.</p>
+            <ul>
+              <li>Implemented a seven-stage transform over q = 3329, comprising 896 butterfly operations, with twiddle ROM and UART host interface.</li>
+              <li>Matched all 256 output coefficients against a Python model for one random input polynomial, in both simulation and on a Basys 3 FPGA.</li>
+              <li><strong>Measured transform-only latency:</strong> 2,688 cycles (26.88 µs at 100 MHz), excluding UART transfer time.</li>
+              <li>Compared with a pure-Python NTT mean of 246 µs over 1,000 runs, the measured transform time was approximately <strong>9.2× faster</strong>.</li>
+            </ul>
+            <div class="tags"><span class="tag">SystemVerilog</span><span class="tag">Python</span><span class="tag">NTT</span><span class="tag">Basys 3</span><span class="tag">Vivado</span></div>
+            <a class="project-link" href="https://github.com/HrushikeshSingarapu/NTT-Hardware-Accelerator" target="_blank" rel="noopener noreferrer">View project repository ↗</a>
+          </article>
+
+          <article class="project">
+            <div class="project-top">
+              <div><p class="project-kicker">RTL Design</p><h3>Dynamic PWM Controller</h3></div>
+              <span class="project-type">Verilog RTL</span>
+            </div>
+            <p>Developed a parameterized PWM controller supporting runtime duty-cycle and frequency updates.</p>
+            <ul>
+              <li>Used shadow registers to apply configuration updates at counter rollover.</li>
+              <li>Simulation demonstrated glitch-free PWM output during runtime updates.</li>
+            </ul>
+            <div class="tags"><span class="tag">Verilog</span><span class="tag">RTL Design</span><span class="tag">Simulation</span></div>
+            <a class="project-link" href="https://github.com/HrushikeshSingarapu/Dynamic-PWM-Controller" target="_blank" rel="noopener noreferrer">View project repository ↗</a>
+          </article>
         </div>
 
-      </div>
-
-    </div>
-
-
-    <!-- NTT HARDWARE ACCELERATOR -->
-
-    <div class="project-card">
-
-      <div class="project-info">
-
-        <h3>NTT Hardware Accelerator for CRYSTALS-Kyber</h3>
-
-        <p>
-          Designed and implemented an RTL-based 256-point
-          Number Theoretic Transform accelerator for
-          CRYSTALS-Kyber post-quantum cryptography.
-        </p>
-
-        <p>
-          <strong>Focus:</strong>
-          RTL Design, Modular Arithmetic, FPGA Implementation,
-          Verification
-        </p>
-
-        <p>
-          <strong>Platform:</strong>
-          Digilent Basys 3, Xilinx Artix-7
-        </p>
-
-        <p>
-          <strong>Tools:</strong>
-          SystemVerilog, Python, Icarus Verilog, Vivado
-        </p>
-
-        <div class="project-links">
-          <a
-            href="https://github.com/HrushikeshSingarapu/NTT-Hardware-Accelerator"
-            target="_blank">
-            View on GitHub →
-          </a>
+        <div class="small-projects">
+          <article class="panel small-project">
+            <p class="project-kicker">Semiconductor Process</p>
+            <h3>Advanced CMOS Microfabrication Lab</h3>
+            <p>Created NMOS, PMOS and CMOS inverter layouts and simulated process flows including oxidation, implantation, silicidation and dual damascene in SEMulator3D.</p>
+            <div class="tags"><span class="tag">SEMulator3D</span><span class="tag">CMOS</span><span class="tag">Process Flow</span></div>
+          </article>
+          <article class="panel small-project">
+            <p class="project-kicker">Embedded Systems</p>
+            <h3>Smart Agriculture Bot & Gesture-Controlled Wheelchair</h3>
+            <p>Embedded-system projects involving ESP32, LoRa communication and real-time motor control.</p>
+            <div class="tags"><span class="tag">ESP32</span><span class="tag">LoRa</span><span class="tag">Motor Control</span></div>
+          </article>
         </div>
-
       </div>
+    </section>
 
-    </div>
 
-
-    <!-- DYNAMIC PWM -->
-
-    <div class="project-card">
-
-      <div class="project-info">
-
-        <h3>Dynamic PWM Controller</h3>
-
-        <p>
-          Parameterized and glitch-free PWM controller with
-          runtime-adjustable duty cycle and frequency.
-        </p>
-
-        <p>
-          <strong>Focus:</strong>
-          RTL Design, Parameterization, Synchronization,
-          Functional Verification
-        </p>
-
-        <p>
-          <strong>Tools:</strong>
-          Verilog, RTL Simulation
-        </p>
-
-        <div class="project-links">
-          <a
-            href="https://github.com/HrushikeshSingarapu/Dynamic-PWM-Controller"
-            target="_blank">
-            View on GitHub →
-          </a>
+    <section id="contact">
+      <div class="wrap">
+        <div class="panel contact-panel">
+          <div>
+            <p class="eyebrow">04 / Get in touch</p>
+            <h2 class="section-title" style="margin-top:8px">Let's connect.</h2>
+            <p>Interested in RTL design, design verification, SoC development and front-end VLSI opportunities.</p>
+          </div>
+          <div class="contact-links">
+            <a href="mailto:hrushikeshsingarapu@gmail.com">Email ↗</a>
+            <a href="tel:+917382236450">Phone ↗</a>
+            <a href="https://github.com/HrushikeshSingarapu" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
         </div>
-
       </div>
+    </section>
+  </main>
 
-    </div>
+  <footer><div class="wrap">© <span id="year"></span> Hrushikesh Singarapu</div></footer>
 
-  </div>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+    const menuButton = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector(".nav-links");
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+      });
+    });
 
-</section>
-<!-- CONTACT -->
+    // Scroll effects: small movements, one-time reveals, no scroll hijacking.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const revealItems = [...document.querySelectorAll('.section-head, .about-grid > *, .skills-grid > *, .projects > *, .small-projects > *, .contact-panel')];
+    document.querySelectorAll('.hero-inner > *').forEach((el,i)=>el.style.setProperty('--i',i));
+    const navAnchors = [...document.querySelectorAll('.nav-links a')];
+    const sections = [...document.querySelectorAll('main section[id]')];
+    const root = document.documentElement;
+    const progress = document.querySelector('.reading-progress');
+    let frame = 0, revealObserver;
+    function configureMotion(){
+      if(revealObserver) revealObserver.disconnect();
+      root.classList.remove('motion-ready');
+      if(reduceMotion.matches || !('IntersectionObserver' in window)) return;
+      revealItems.forEach(el=>{
+        el.classList.add('reveal');
+        const siblings = [...el.parentElement.children];
+        const i = siblings.indexOf(el);
+        const stagger = el.matches('.skill-card,.about-grid > *, .small-project') ? Math.max(0,i%3)*75 : 0;
+        el.style.setProperty('--delay',stagger+'ms');
+        if(el.matches('.project')) el.classList.add(i%2?'from-right':'from-left');
+      });
+      revealObserver = new IntersectionObserver(entries=>{
+        entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('in-view');revealObserver.unobserve(entry.target);}});
+      },{threshold:0,rootMargin:'0px 0px -36px 0px'});
+      // Avoid hiding content above the viewport on reload or deep links.
+      revealItems.forEach(el=>{if(el.getBoundingClientRect().top < innerHeight-30)el.classList.add('in-view');else revealObserver.observe(el);});
+      root.classList.add('motion-ready');
+    }
+    function updateScroll(){
+      frame=0;
+      const y=window.scrollY;
+      const total=Math.max(1,root.scrollHeight-innerHeight);
+      progress.style.transform=`scaleX(${Math.min(1,Math.max(0,y/total))})`;
+      if(!reduceMotion.matches){
+        root.style.setProperty('--contour-shift',`${-Math.min(65,y*.04)}px`);
+        root.style.setProperty('--grid-shift',`${-(y*.055)%64}px`);
+        root.style.setProperty('--art-shift',`${Math.min(110,y*.18)}px`);
+      }
+      let current='';
+      sections.forEach(sec=>{if(sec.getBoundingClientRect().top < innerHeight*.36)current=sec.id;});
+      navAnchors.forEach(a=>{if(a.hash==='#'+current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');});
+    }
+    function scheduleScroll(){if(!frame)frame=requestAnimationFrame(updateScroll);}
+    configureMotion();updateScroll();
+    window.addEventListener('scroll',scheduleScroll,{passive:true});
+    window.addEventListener('resize',scheduleScroll,{passive:true});
+    reduceMotion.addEventListener?.('change',()=>{configureMotion();scheduleScroll();});
+    document.addEventListener('focusin',e=>{const el=e.target.closest('.reveal');if(el)el.classList.add('in-view');});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){navLinks.classList.remove('open');menuButton.setAttribute('aria-expanded','false');}});
 
-<section id="contact" class="card">
+  
+    // Decorative pointer light, only on devices with a fine pointer.
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let pointerFrame = 0, pointerX = 0, pointerY = 0;
+    window.addEventListener('pointermove', event => {
+      if (reduceMotion.matches || !finePointer.matches) return;
+      pointerX = event.clientX; pointerY = event.clientY;
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(() => {
+        pointerFrame = 0;
+        if (reduceMotion.matches) return;
+        root.style.setProperty('--pointer-x', pointerX + 'px');
+        root.style.setProperty('--pointer-y', pointerY + 'px');
+      });
+    }, {passive:true});
 
-  <h2>Contact</h2>
-
-  <p>
-    <strong>Mobile:</strong>
-    +91-73822-36450
-  </p>
-
-  <p>
-    <strong>Email:</strong>
-    <a href="mailto:hrushikeshsingarapu@gmail.com">
-      hrushikeshsingarapu@gmail.com
-    </a>
-  </p>
-
-  <p>
-    <strong>GitHub:</strong>
-    <a
-      href="https://github.com/hrushikeshsingarapu"
-      target="_blank">
-      GitHub
-    </a>
-  </p>
-
-  <p>
-    <strong>LinkedIn:</strong>
-    <a
-      href="https://linkedin.com/in/hrushikesh-singarapu-22a284291/"
-      target="_blank">
-      LinkedIn
-    </a>
-  </p>
-
-</section>
-
-
-</div>
-
-
-<!-- FOOTER -->
-
-<footer>
-
-  <p>
-    © <span id="year"></span> Hrushikesh Singarapu
-  </p>
-
-</footer>
-
-
-<script>
-document.getElementById("year").textContent = new Date().getFullYear();
-</script>
-
+  </script>
 </body>
 </html>
-```
